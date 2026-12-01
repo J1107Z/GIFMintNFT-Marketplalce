@@ -99,6 +99,57 @@
       color: $color-peligro;
     }
   }
+
+  // Solo móvil: fila en 2 líneas (imagen + datos + quitar / cantidad + subtotal)
+  @media (max-width: 575.98px) {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'thumb info remove'
+      'thumb qty subtotal';
+    align-items: center;
+    column-gap: space(1.5);
+    row-gap: space(1);
+
+    .cart-thumb {
+      grid-area: thumb;
+      width: 56px;
+      height: 56px;
+      align-self: start;
+    }
+
+    .cart-item-info {
+      grid-area: info;
+
+      .item-title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .item-meta {
+        font-size: to-rem(11.5px);
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .qty-controls {
+      grid-area: qty;
+      justify-self: start;
+    }
+
+    .item-subtotal {
+      grid-area: subtotal;
+      min-width: 0;
+    }
+
+    .remove-btn {
+      grid-area: remove;
+      align-self: start;
+    }
+  }
 }
 
 .chain-visual {
@@ -188,6 +239,50 @@
     .total-amount {
       font-size: to-rem(22px);
       color: $color-texto;
+    }
+  }
+}
+
+// Solo móvil: evita desbordes en cabecera y resumen
+@media (max-width: 575.98px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: space(1.5);
+
+    .btn-mint-outline {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .cart-layout {
+    gap: space(2);
+  }
+
+  .cart-left,
+  .checkout-panel {
+    min-width: 0;
+  }
+
+  .checkout-panel {
+    position: static;
+
+    .summary-line {
+      gap: space(1);
+
+      span {
+        min-width: 0;
+      }
+
+      strong {
+        text-align: right;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .summary-total .total-amount {
+      font-size: to-rem(19px);
     }
   }
 }
