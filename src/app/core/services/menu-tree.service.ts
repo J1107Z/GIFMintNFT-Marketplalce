@@ -177,6 +177,15 @@ export class MenuTreeService {
     coleccion.expanded = true;
 
     coleccion.addChild({
+      title: 'Mis GIFs',
+      link: '/mis-gifs',
+      componentName: 'MisGifsComponent',
+      component: () =>
+        import('../../pages/mis-gifs/mis-gifs.component').then((m) => m.MisGifsComponent),
+      icon: 'bi-images',
+      scope: 'auth',
+    });
+    coleccion.addChild({
       title: 'Favoritos',
       link: '/favoritos',
       componentName: 'FavoritosComponent',

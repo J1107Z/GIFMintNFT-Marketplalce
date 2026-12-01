@@ -40,6 +40,12 @@ export const routes: Routes = [
 
       // Rutas privadas de Cliente (menú privado protegido por authGuard)
       {
+        path: 'mis-gifs',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./pages/mis-gifs/mis-gifs.component').then((m) => m.MisGifsComponent),
+      },
+      {
         path: 'favoritos',
         canActivate: [authGuard],
         loadComponent: () =>

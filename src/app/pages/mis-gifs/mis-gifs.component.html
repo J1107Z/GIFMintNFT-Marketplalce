@@ -1,0 +1,86 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Mis GIFs</h1>
+    <p class="page-subtitle">Los GIF-NFTs que has comprado y que ya son parte de tu colección</p>
+  </div>
+</div>
+
+@if (mintQueue.cargandoCompras() && gifsPropios().length === 0) {
+  <div class="surface-card text-center py-5">
+    <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
+    <p class="text-muted small mb-0">Cargando tu colección...</p>
+  </div>
+} @else {
+  @if (gifsPropios().length > 0) {
+    <div class="stats-row">
+      <div class="surface-card stat">
+        <span class="stat-label">GIFs únicos</span>
+        <span class="stat-value">{{ gifsPropios().length }}</span>
+      </div>
+      <div class="surface-card stat">
+        <span class="stat-label">Unidades</span>
+        <span class="stat-value">{{ totalUnidades() }}</span>
+      </div>
+      <div class="surface-card stat">
+        <span class="stat-label">Valor de la colección</span>
+        <span class="stat-value">${{ valorTotalUsd() }} USD</span>
+      </div>
+    </div>
+  }
+
+  <div class="nft-grid">
+    @for (g of gifsPropios(); track g.nft.id) {
+      <article class="own-card" (click)="verDetalle(g.nft)">
+        <div class="thumb">
+          <img [src]="g.nft.previewUrl || g.nft.gifUrl" [alt]="g.nft.titulo" loading="lazy" />
+          <span class="cat-tag">{{ g.nft.categoria }}</span>
+          @if (g.unidades > 1) {
+            <span class="qty-tag font-mono-nft">x{{ g.unidades }}</span>
+          }
+        </div>
+
+        <div class="body">
+          <div class="meta-row">
+            @switch (g.nft.rareza) {
+              @case ('Legendario') {
+                <span class="rarity-badge rarity-legendario">Legendario</span>
+              }
+              @case ('Épico') {
+                <span class="rarity-badge rarity-epico">Épico</span>
+              }
+              @case ('Raro') {
+                <span class="rarity-badge rarity-raro">Raro</span>
+              }
+              @default {
+                <span class="rarity-badge rarity-comun">Común</span>
+              }
+            }
+            <span class="small font-mono-nft text-muted">{{ g.nft.edicion }}</span>
+          </div>
+
+          <h3 class="title" [title]="g.nft.titulo">{{ g.nft.titulo }}</h3>
+
+          <div class="small font-mono-nft text-muted token" [title]="g.nft.tokenHash">
+            {{ g.nft.tokenHash }}
+          </div>
+
+          <div class="foot">
+            <span class="small text-muted">
+              {{ g.ultimaCompra | date: 'mediumDate' }}
+            </span>
+            <span class="status-pill" [class]="'status-' + g.estado">{{ g.estado }}</span>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="surface-card text-center py-5 grid-empty">
+        <i class="bi bi-collection fs-1 text-muted d-block mb-2"></i>
+        <h3 class="h5 fw-bold">Aún no tienes GIFs en tu colección</h3>
+        <p class="text-muted small mb-3">
+          Cuando compres un GIF-NFT aparecerá aquí.
+        </p>
+        <a routerLink="/catalogo" class="btn-mint-primary">Explorar catálogo</a>
+      </div>
+    }
+  </div>
+}
