@@ -21,6 +21,10 @@
     inset: 0;
     background: rgba(15, 23, 42, 0.55);
     z-index: 90;
+
+    @media (min-width: 992px) {
+      display: none;
+    }
   }
 
   .sidebar-mobile {
@@ -30,6 +34,102 @@
     left: 0;
     z-index: 100;
     box-shadow: $sombra-elevada;
+    display: flex;
+    flex-direction: column;
+    width: min($ancho-sidebar, 86vw);
+    background-color: $color-sidebar;
+    animation: drawer-in 0.2s ease-out;
+
+    @media (min-width: 992px) {
+      display: none;
+    }
+
+    // El sidebar ocupa el resto y su navegación hace scroll
+    app-sidebar {
+      flex: 1;
+      min-height: 0;
+    }
+
+    ::ng-deep .sidebar-shell {
+      width: 100%;
+    }
+
+    .drawer-tools {
+      flex-shrink: 0;
+      padding: space(2) space(2) space(1.5);
+      background-color: $color-sidebar;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: space(1.5);
+
+      .drawer-tools-head {
+        @include flex-entre;
+
+        .drawer-title {
+          font-size: to-rem(12px);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: $color-sidebar-texto;
+        }
+
+        .drawer-close-btn {
+          width: 32px;
+          height: 32px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: transparent;
+          color: #e2e8f0;
+          border-radius: 8px;
+          cursor: pointer;
+          @include flex-centro;
+        }
+      }
+
+      .drawer-quick {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+
+        .drawer-quick-btn {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          padding: 10px 4px;
+          border-radius: 10px;
+          background-color: rgba(255, 255, 255, 0.06);
+          color: #e2e8f0;
+          font-size: to-rem(11.5px);
+          font-weight: 600;
+          text-decoration: none;
+
+          i {
+            font-size: to-rem(18px);
+          }
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+          }
+
+          .drawer-count {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: $radio-pill;
+            background-color: $color-primario;
+            color: #ffffff;
+            font-size: to-rem(10px);
+            font-weight: 700;
+            @include flex-centro;
+          }
+        }
+      }
+    }
   }
 
   .main-column {
@@ -71,6 +171,26 @@
           @media (max-width: 991.98px) {
             display: inline-flex;
           }
+        }
+      }
+
+      .topbar-search {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+
+        @media (max-width: 991.98px) {
+          display: none;
+        }
+      }
+
+      .topbar-tools {
+        display: flex;
+        align-items: center;
+        gap: space(1.5);
+
+        @media (max-width: 991.98px) {
+          display: none;
         }
       }
 
@@ -133,6 +253,14 @@
           font-weight: 600;
           color: $color-texto;
 
+          @media (max-width: 991.98px) {
+            padding: 3px;
+
+            .user-pill-name {
+              display: none !important;
+            }
+          }
+
           .mini-avatar {
             width: 30px;
             height: 30px;
@@ -160,6 +288,19 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
+
+      @media (max-width: 575.98px) {
+        padding: space(2) space(1.5);
+      }
     }
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
   }
 }

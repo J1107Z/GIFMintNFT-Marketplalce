@@ -6,6 +6,50 @@
   @if (mobileMenuOpen()) {
     <div class="mobile-backdrop" (click)="closeMobileMenu()"></div>
     <div class="sidebar-mobile">
+      <div class="drawer-tools">
+        <div class="drawer-tools-head">
+          <span class="drawer-title">Menú</span>
+          <button
+            type="button"
+            class="drawer-close-btn"
+            aria-label="Cerrar menú"
+            (click)="closeMobileMenu()"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <app-search-bar
+          (searchSubmitted)="onSearchSubmitted($event); closeMobileMenu()"
+          (searchCleared)="onSearchCleared()"
+          (suggestionSelected)="onSuggestionSelected($event); closeMobileMenu()"
+        />
+
+        <div class="drawer-quick">
+          <a routerLink="/carrito" class="drawer-quick-btn" (click)="closeMobileMenu()">
+            <i class="bi bi-cart3"></i>
+            <span>Carrito</span>
+            @if (cart.totalCantidad() > 0) {
+              <span class="drawer-count font-mono-nft">{{ cart.totalCantidad() }}</span>
+            }
+          </a>
+          <a routerLink="/favoritos" class="drawer-quick-btn" (click)="closeMobileMenu()">
+            <i class="bi bi-heart"></i>
+            <span>Favoritos</span>
+            @if (cart.totalFavoritos() > 0) {
+              <span class="drawer-count font-mono-nft">{{ cart.totalFavoritos() }}</span>
+            }
+          </a>
+          <a routerLink="/mis-ordenes" class="drawer-quick-btn" (click)="closeMobileMenu()">
+            <i class="bi bi-receipt"></i>
+            <span>Compras</span>
+            @if (mintQueue.ordenesEnCola().length > 0) {
+              <span class="drawer-count font-mono-nft">{{ mintQueue.ordenesEnCola().length }}</span>
+            }
+          </a>
+        </div>
+      </div>
+
       <app-sidebar (navigateClose)="closeMobileMenu()" />
     </div>
   }
@@ -22,19 +66,23 @@
           <i class="bi bi-list"></i>
         </button>
 
-        <app-search-bar
-          (searchSubmitted)="onSearchSubmitted($event)"
-          (searchCleared)="onSearchCleared()"
-          (suggestionSelected)="onSuggestionSelected($event)"
-        />
+        <div class="topbar-search">
+          <app-search-bar
+            (searchSubmitted)="onSearchSubmitted($event)"
+            (searchCleared)="onSearchCleared()"
+            (suggestionSelected)="onSuggestionSelected($event)"
+          />
+        </div>
       </div>
 
       <div class="topbar-actions">
-        <app-topbar-panel tipo="cart" />
+        <div class="topbar-tools">
+          <app-topbar-panel tipo="cart" />
 
-        <app-topbar-panel tipo="favorites" />
+          <app-topbar-panel tipo="favorites" />
 
-        <app-topbar-panel tipo="orders" />
+          <app-topbar-panel tipo="orders" />
+        </div>
 
         @if (auth.estaLogueado()) {
           <a routerLink="/perfil" class="user-pill-top">
