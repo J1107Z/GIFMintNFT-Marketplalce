@@ -8,10 +8,11 @@ import { TrieEntry } from '../../data-structures/trie';
 import { GifNft } from '../../models/gif-nft.model';
 import { SearchBarComponent } from '../search-bar/search-bar.component';
 import { SidebarComponent } from '../sidebar/sidebar.component';
+import { TopbarPanelComponent } from '../topbar-panel/topbar-panel.component';
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, SidebarComponent, SearchBarComponent],
+  imports: [RouterOutlet, RouterLink, SidebarComponent, SearchBarComponent, TopbarPanelComponent],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss',
 })

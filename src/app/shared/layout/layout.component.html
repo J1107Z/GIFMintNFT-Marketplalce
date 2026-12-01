@@ -30,28 +30,11 @@
       </div>
 
       <div class="topbar-actions">
-        <a routerLink="/carrito" class="icon-badge-btn" title="Carrito de compras">
-          <i class="bi bi-cart3"></i>
-          @if (cart.totalCantidad() > 0) {
-            <span class="counter-pill bg-cobalt font-mono-nft">{{ cart.totalCantidad() }}</span>
-          }
-        </a>
+        <app-topbar-panel tipo="cart" />
 
-        <a routerLink="/favoritos" class="icon-badge-btn" title="Favoritos">
-          <i class="bi bi-heart"></i>
-          @if (cart.totalFavoritos() > 0) {
-            <span class="counter-pill font-mono-nft">{{ cart.totalFavoritos() }}</span>
-          }
-        </a>
+        <app-topbar-panel tipo="favorites" />
 
-        <a routerLink="/mis-ordenes" class="icon-badge-btn" title="Mis órdenes">
-          <i class="bi bi-receipt"></i>
-          @if (mintQueue.ordenesEnCola().length > 0) {
-            <span class="counter-pill bg-mint font-mono-nft">{{
-              mintQueue.ordenesEnCola().length
-            }}</span>
-          }
-        </a>
+        <app-topbar-panel tipo="orders" />
 
         @if (auth.estaLogueado()) {
           <a routerLink="/perfil" class="user-pill-top">

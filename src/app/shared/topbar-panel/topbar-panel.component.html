@@ -1,0 +1,164 @@
+<div class="qp" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+  <button
+    type="button"
+    class="icon-badge-btn"
+    [class.is-open]="abierto()"
+    [title]="titulo"
+    [attr.aria-label]="titulo"
+    [attr.aria-expanded]="abierto()"
+    (click)="alternar()"
+  >
+    <i class="bi" [class]="icono"></i>
+    @if (contador() > 0) {
+      <span
+        class="counter-pill font-mono-nft"
+        [class.bg-cobalt]="tipo === 'cart'"
+        [class.bg-mint]="tipo === 'orders'"
+        >{{ contador() }}</span
+      >
+    }
+  </button>
+
+  @if (abierto()) {
+    <div class="qp-panel" role="dialog" [attr.aria-label]="titulo">
+      <div class="qp-header">
+        <span class="fw-bold">{{ titulo }}</span>
+        <span class="small text-muted font-mono-nft">{{ contador() }}</span>
+      </div>
+
+      @if (!auth.estaLogueado()) {
+        <div class="qp-empty">
+          <i class="bi bi-person-lock fs-3 text-muted d-block mb-1"></i>
+          <p class="small text-muted mb-2">Inicia sesión para ver esta sección.</p>
+          <a routerLink="/login" class="btn-mint-primary btn-sm">Ingresar</a>
+        </div>
+      } @else {
+        @switch (tipo) {
+          @case ('cart') {
+            <div class="qp-list">
+              @for (item of cart.items(); track item.nft.id) {
+                <div class="qp-row">
+                  <img [src]="item.nft.previewUrl || item.nft.gifUrl" [alt]="item.nft.titulo" />
+                  <div class="qp-info">
+                    <a [routerLink]="['/nft', item.nft.id]" class="qp-title" [title]="item.nft.titulo">{{
+                      item.nft.titulo
+                    }}</a>
+                    <span class="small text-muted font-mono-nft">
+                      ${{ item.nft.precio }} · {{ item.nft.precioEth }} ETH
+                    </span>
+                    <div class="qty">
+                      <button type="button" (click)="cambiarCantidad(item.nft.id, -1)" aria-label="Restar">
+                        <i class="bi bi-dash"></i>
+                      </button>
+                      <span class="font-mono-nft">{{ item.cantidad }}</span>
+                      <button type="button" (click)="cambiarCantidad(item.nft.id, 1)" aria-label="Sumar">
+                        <i class="bi bi-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="qp-remove"
+                    title="Quitar del carrito"
+                    (click)="quitarDelCarrito(item.nft.id)"
+                  >
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </div>
+              } @empty {
+                <div class="qp-empty">
+                  <i class="bi bi-cart-x fs-3 text-muted d-block mb-1"></i>
+                  <p class="small text-muted mb-0">Tu carrito está vacío.</p>
+                </div>
+              }
+            </div>
+
+            @if (cart.items().length > 0) {
+              <div class="qp-footer">
+                <div class="qp-total">
+                  <span>Total</span>
+                  <span>
+                    <strong>${{ cart.totalUsd() }} USD</strong>
+                    <span class="small text-muted font-mono-nft"> / {{ cart.totalEth() }} ETH</span>
+                  </span>
+                </div>
+                <a routerLink="/carrito" class="btn-mint-primary qp-cta">
+                  <i class="bi bi-bag-check"></i> Finalizar compra
+                </a>
+              </div>
+            }
+          }
+
+          @case ('favorites') {
+            <div class="qp-list">
+              @for (nft of cart.favoritos(); track nft.id) {
+                <div class="qp-row">
+                  <img [src]="nft.previewUrl || nft.gifUrl" [alt]="nft.titulo" />
+                  <div class="qp-info">
+                    <a [routerLink]="['/nft', nft.id]" class="qp-title" [title]="nft.titulo">{{
+                      nft.titulo
+                    }}</a>
+                    <span class="small text-muted font-mono-nft">
+                      ${{ nft.precio }} · {{ nft.rareza }}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    class="qp-icon-btn"
+                    [title]="cart.estaEnCarrito(nft.id) ? 'Agregar otra unidad' : 'Agregar al carrito'"
+                    (click)="pasarAlCarrito(nft)"
+                  >
+                    <i class="bi" [class.bi-bag-plus]="!cart.estaEnCarrito(nft.id)" [class.bi-bag-check]="cart.estaEnCarrito(nft.id)"></i>
+                  </button>
+                  <button type="button" class="qp-remove" title="Quitar de favoritos" (click)="quitarFavorito(nft)">
+                    <i class="bi bi-heart-fill"></i>
+                  </button>
+                </div>
+              } @empty {
+                <div class="qp-empty">
+                  <i class="bi bi-heart fs-3 text-muted d-block mb-1"></i>
+                  <p class="small text-muted mb-0">Aún no tienes favoritos.</p>
+                </div>
+              }
+            </div>
+
+            @if (cart.favoritos().length > 0) {
+              <div class="qp-footer">
+                <a routerLink="/favoritos" class="btn-mint-outline qp-cta">Ver todos los favoritos</a>
+              </div>
+            }
+          }
+
+          @default {
+            <div class="qp-list">
+              @for (v of ultimasCompras(); track v.id) {
+                <a routerLink="/mis-ordenes" class="qp-row qp-order">
+                  <div class="qp-info">
+                    <span class="fw-bold small font-mono-nft">Orden #{{ v.id }}</span>
+                    <span class="small text-muted">
+                      {{ v.cantidad_items }} GIF{{ v.cantidad_items === 1 ? '' : 's' }} ·
+                      {{ v.created_at | date: 'shortDate' }}
+                    </span>
+                  </div>
+                  <div class="text-end">
+                    <div class="fw-bold small">${{ v.total_usd }}</div>
+                    <span class="status-pill" [class]="'status-' + v.estado">{{ v.estado }}</span>
+                  </div>
+                </a>
+              } @empty {
+                <div class="qp-empty">
+                  <i class="bi bi-receipt fs-3 text-muted d-block mb-1"></i>
+                  <p class="small text-muted mb-0">Aún no tienes compras.</p>
+                </div>
+              }
+            </div>
+
+            <div class="qp-footer">
+              <a routerLink="/mis-ordenes" class="btn-mint-outline qp-cta">Ver mis órdenes</a>
+            </div>
+          }
+        }
+      }
+    </div>
+  }
+</div>

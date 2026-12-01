@@ -1,0 +1,84 @@
+<section class="surface-card mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h6 fw-bold mb-0">Estadísticas por empresa</h2>
+      <div class="small text-muted">Empresas / creadores de los GIF-NFTs vendidos</div>
+    </div>
+
+    <div class="metric-toggle" role="group" aria-label="Métrica">
+      <button
+        type="button"
+        [class.active]="metrica() === 'ingresos'"
+        (click)="cambiarMetrica('ingresos')"
+      >
+        Ingresos
+      </button>
+      <button
+        type="button"
+        [class.active]="metrica() === 'unidades'"
+        (click)="cambiarMetrica('unidades')"
+      >
+        Unidades
+      </button>
+    </div>
+  </div>
+
+  @if (empresas().length === 0) {
+    <div class="text-center py-4 text-muted small">
+      <i class="bi bi-bar-chart fs-3 d-block mb-1"></i>
+      Aún no hay ventas para graficar.
+    </div>
+  } @else {
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3 class="chart-title">
+          Top empresas por {{ metrica() === 'ingresos' ? 'ingresos (USD)' : 'unidades vendidas' }}
+        </h3>
+        <svg #barChart class="chart-svg" role="img" aria-label="Gráfica de barras por empresa"></svg>
+      </div>
+
+      <div class="chart-box">
+        <h3 class="chart-title">Participación por empresa</h3>
+        <div class="donut-wrap">
+          <svg #donutChart class="donut-svg" role="img" aria-label="Gráfica de dona por empresa"></svg>
+          <ul class="legend">
+            @for (d of donaDatos(); track d.nombre) {
+              <li>
+                <span class="dot" [style.background]="d.color"></span>
+                <span class="legend-name" [title]="d.nombre">{{ d.nombre }}</span>
+                <span class="legend-pct font-mono-nft">{{ d.porcentaje.toFixed(1) }}%</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-hover align-middle mb-0 small">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Empresa</th>
+            <th>Unidades</th>
+            <th>GIFs distintos</th>
+            <th>Órdenes</th>
+            <th>Ingresos USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of ranking(); track e.empresa; let i = $index) {
+            <tr>
+              <td class="font-mono-nft text-muted">{{ i + 1 }}</td>
+              <td class="fw-semibold">{{ e.empresa }}</td>
+              <td class="font-mono-nft">{{ e.unidades }}</td>
+              <td class="font-mono-nft">{{ e.gifsUnicos }}</td>
+              <td class="font-mono-nft">{{ e.ordenes }}</td>
+              <td class="fw-bold font-mono-nft">{{ e.ingresos | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

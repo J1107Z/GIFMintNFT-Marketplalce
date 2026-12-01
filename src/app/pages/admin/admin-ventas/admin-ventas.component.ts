@@ -3,10 +3,11 @@ import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { AdminService } from '../../../core/services/admin.service';
 import { EstadoVenta } from '../../../models/venta.model';
+import { EmpresasStatsComponent } from './empresas-stats/empresas-stats.component';
 
 @Component({
   selector: 'app-admin-ventas',
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, EmpresasStatsComponent],
   templateUrl: './admin-ventas.component.html',
   styleUrl: './admin-ventas.component.scss',
 })
