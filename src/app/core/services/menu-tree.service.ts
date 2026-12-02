@@ -88,7 +88,7 @@ export class MenuTreeService {
       icon: 'bi-stars',
       scope: 'all',
     });
-    arteDigital.expanded = true;
+    arteDigital.expanded = false;
     arteDigital.addChild({
       title: 'Cyberpunk',
       link: '/catalogo',
@@ -116,7 +116,7 @@ export class MenuTreeService {
       icon: 'bi-controller',
       scope: 'all',
     });
-    culturaPop.expanded = true;
+    culturaPop.expanded = false;
     culturaPop.addChild({
       title: 'Anime',
       link: '/catalogo',
@@ -144,7 +144,7 @@ export class MenuTreeService {
       icon: 'bi-emoji-laughing',
       scope: 'all',
     });
-    culturaViral.expanded = true;
+    culturaViral.expanded = false;
     culturaViral.addChild({
       title: 'Memes',
       link: '/catalogo',

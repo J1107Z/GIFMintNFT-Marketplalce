@@ -1,6 +1,7 @@
-import { Component, EventEmitter, OnInit, Output, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { SidebarStateService } from '../../core/services/sidebar-state.service';
 import { MenuTreeService } from '../../core/services/menu-tree.service';
 import { NaryTreeNode } from '../../data-structures/nary-tree-node';
 import { MenuItem } from '../../models/menu-item.model';
@@ -15,6 +16,39 @@ import { SidebarItemComponent } from './sidebar-item/sidebar-item.component';
 export class SidebarComponent implements OnInit {
   private menuTreeService = inject(MenuTreeService);
   protected auth = inject(AuthService);
+  protected estado = inject(SidebarStateService);
+
+  // El drawer móvil siempre se muestra expandido
+  readonly forzarExpandido = signal<boolean>(false);
+  @Input() set expandido(v: boolean) {
+    this.forzarExpandido.set(v);
+  }
+
+  readonly colapsado = computed(() => this.estado.colapsado() && !this.forzarExpandido());
+
+  // Vista previa automática: el riel se despliega al pasar el mouse (sin mover el contenido)
+  readonly vistaPrevia = signal<boolean>(false);
+  readonly riel = computed(() => this.colapsado() && !this.vistaPrevia());
+  private cierreTimer?: ReturnType<typeof setTimeout>;
+
+  private hayHover(): boolean {
+    return typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+  }
+
+  abrirVistaPrevia(): void {
+    clearTimeout(this.cierreTimer);
+    if (this.colapsado() && this.hayHover()) this.vistaPrevia.set(true);
+  }
+
+  cerrarVistaPrevia(): void {
+    clearTimeout(this.cierreTimer);
+    this.cierreTimer = setTimeout(() => this.vistaPrevia.set(false), 200);
+  }
+
+  cerrarVistaPreviaYa(): void {
+    clearTimeout(this.cierreTimer);
+    this.vistaPrevia.set(false);
+  }
 
   @Output() navigateClose = new EventEmitter<void>();
 

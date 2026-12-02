@@ -1,4 +1,25 @@
-<aside class="sidebar-shell">
+<aside
+  class="sidebar-shell"
+  [class.collapsed]="riel()"
+  [class.peek]="colapsado() && vistaPrevia()"
+  (mouseenter)="abrirVistaPrevia()"
+  (mouseleave)="cerrarVistaPrevia()"
+  (focusin)="abrirVistaPrevia()"
+  (focusout)="cerrarVistaPrevia()"
+>
+  @if (!forzarExpandido()) {
+    <button
+      type="button"
+      class="collapse-toggle"
+      [attr.aria-label]="colapsado() ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+      [attr.aria-expanded]="!colapsado()"
+      [title]="colapsado() ? 'Expandir menú' : 'Contraer menú'"
+      (click)="estado.alternar()"
+    >
+      <i class="bi" [class.bi-chevron-left]="!colapsado()" [class.bi-chevron-right]="colapsado()"></i>
+    </button>
+  }
+
   <a class="brand-row" routerLink="/" (click)="navigateClose.emit()">
     <div class="brand-mark">
       <img src="favicon.svg" alt="GIFMint" class="brand-logo" />
@@ -43,6 +64,9 @@
       </div>
     } @else {
       <div class="guest-actions">
+        <a routerLink="/login" class="guest-mini" title="Iniciar sesión" (click)="navigateClose.emit()">
+          <i class="bi bi-box-arrow-in-right"></i>
+        </a>
         <p class="guest-label">Inicia sesión para guardar favoritos, comprar y chatear</p>
         <a routerLink="/login" class="btn-auth-nav" (click)="navigateClose.emit()">
           Iniciar Sesión

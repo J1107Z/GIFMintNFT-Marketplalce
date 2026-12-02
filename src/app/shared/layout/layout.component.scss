@@ -10,6 +10,7 @@
     top: 0;
     height: 100vh;
     flex-shrink: 0;
+    z-index: 45; // el botón de contraer sobresale del borde del sidebar
 
     @media (max-width: 991.98px) {
       display: none;

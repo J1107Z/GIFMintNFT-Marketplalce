@@ -1,10 +1,17 @@
 @if (esVisible(node.value)) {
   @if (!node.isLeaf()) {
-    <div class="menu-group" [class.nested-group]="depth > 0">
+    <div
+      class="menu-group"
+      [class.nested-group]="depth > 0"
+      (mouseenter)="onGroupEnter()"
+      (mouseleave)="onGroupLeave()"
+    >
       <button
         type="button"
         class="group-header"
         [class.nested-header]="depth > 0"
+        [attr.aria-expanded]="abierto()"
+        [title]="node.value.title"
         (click)="onToggleGroup()"
       >
         <span class="group-title">
@@ -13,12 +20,12 @@
         </span>
         <i
           class="bi chevron"
-          [class.bi-chevron-down]="node.expanded"
-          [class.bi-chevron-right]="!node.expanded"
+          [class.bi-chevron-down]="abierto()"
+          [class.bi-chevron-right]="!abierto()"
         ></i>
       </button>
 
-      @if (node.expanded) {
+      @if (abierto()) {
         <ul class="submenu-list" [class.nested-list]="depth > 0">
           @for (child of node.children; track child.value.title + child.value.link + (child.value.queryParams?.['cat'] || '')) {
             <li>
@@ -38,6 +45,7 @@
       [class.nested-link]="depth > 1"
       [routerLink]="node.value.link"
       [queryParams]="node.value.queryParams ?? null"
+      [title]="node.value.title"
       routerLinkActive="active"
       [routerLinkActiveOptions]="node.value.queryParams ? exactRouteOptions : (node.value.link === '/' ? exactRouteOptions : pathOnlyOptions)"
       (click)="onClickLink(node.value)"
